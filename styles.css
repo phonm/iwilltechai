@@ -1,0 +1,2435 @@
+/* ==========================================================================
+   I WILL TECH AI — Precision Defense / Optoelectronics Design System
+   Inspired by NextVision Stabilized Systems aesthetic:
+   - Strict Dark Mode (#050708 canvas, #090e10 / #070a0c / #080b0d panels)
+   - Electric Cyan (#03d3dd) structural accent + Night-Vision Phosphor (#18e07a)
+   - Sharp 0px geometry with 1px rgba(255,255,255,0.14) hairline grids
+   - Floating pill navbar, centered × crosshair reticles, numbered indices
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #050708;
+  --bg-viewer: #090e10;
+  --bg-selector: #070a0c;
+  --bg-card: #080b0d;
+  --bg-card-alt: #0a0d0f;
+  --bg-elevated: #0d1316;
+
+  --accent: #03d3dd;
+  --accent-dim: rgba(3, 211, 221, 0.42);
+  --accent-soft: rgba(3, 211, 221, 0.09);
+  --accent-glow: rgba(3, 211, 221, 0.065);
+  --nv-green: #18e07a;
+  --nv-green-dim: rgba(24, 224, 122, 0.35);
+
+  --text-primary: #f4f6f7;
+  --text-bright: #ffffff;
+  --text-body: #aeb7bc;
+  --text-body-soft: #c1c8cb;
+  --text-muted: #98a4ab;
+  --text-dim: #8b969e;
+  --ink-on-accent: #031012;
+
+  --line: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.45);
+  --watermark: rgba(255, 255, 255, 0.028);
+
+  --font-sans: "Source Sans 3", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Source Sans 3", "Noto Sans TC", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --container-max: 1400px;
+  --gutter: clamp(20px, 3.8vw, 56px);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: clamp(14px, 1.02vw, 17px);
+  line-height: 1.55;
+  overflow-x: hidden;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Layout Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-block {
+  position: relative;
+  padding-block: clamp(72px, 7.5vw, 128px);
+}
+
+/* Architectural Crosshair Divider (NextVision Signature) */
+.crosshair-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-block: clamp(16px, 2vw, 28px);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.crosshair-divider::before,
+.crosshair-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-soft), transparent);
+}
+
+.crosshair-mark {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  user-select: none;
+  line-height: 1;
+}
+
+/* Typography System */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  font-family: var(--font-sans);
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin-top: 14px;
+}
+
+html[lang="zh-TW"] .section-title {
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.section-summary {
+  color: var(--text-body);
+  font-size: clamp(15px, 1.08vw, 18px);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.section-header-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(36px, 4vw, 56px);
+}
+
+/* Underlined Accent CTA Link (NextVision Signature) */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  padding-bottom: 7px;
+  transition: color 0.3s ease;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.link-underline .arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out-expo);
+  color: var(--accent);
+}
+
+.link-underline:hover {
+  color: var(--accent);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(0.55);
+}
+
+.link-underline:hover .arrow {
+  transform: translateX(5px);
+}
+
+/* Outlined Tactical Button */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  background: rgba(3, 211, 221, 0.04);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-on-accent);
+  background: var(--accent);
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-solid:hover {
+  background: #23e6f0;
+  box-shadow: 0 0 28px rgba(3, 211, 221, 0.35);
+}
+
+/* Spec Pills (Sharp 0px Geometry) */
+.spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spec-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid var(--accent-dim);
+  background: rgba(3, 211, 221, 0.05);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.badge-flagship {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   FLOATING PILL NAVIGATION BAR (NextVision Signature)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+  pointer-events: none;
+  transition: transform 0.34s ease, opacity 0.34s ease;
+}
+
+.site-header.header-hidden {
+  transform: translateY(-120%);
+  opacity: 0;
+}
+
+.nav-pill {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 16px 10px 22px;
+  border-radius: 999px;
+  background: rgba(8, 12, 14, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-svg {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-body-soft);
+  padding-block: 6px;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Bilingual Toggle Pill */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lang-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.lang-btn:not(.active):hover {
+  color: var(--text-bright);
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  align-items: center;
+  justify-content: center;
+  color: var(--text-bright);
+}
+
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(5, 7, 8, 0.96);
+  backdrop-filter: blur(20px);
+  padding: 108px var(--gutter) 40px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mobile-drawer.open {
+  display: flex;
+}
+
+.mobile-drawer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.mobile-drawer-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   HERO SECTION (100vh Full-Bleed Tactical Night Vision)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 104px;
+  padding-bottom: 72px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  filter: saturate(0.75) brightness(0.55) contrast(1.1);
+  transform: scale(1.03);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 48%, rgba(3, 211, 221, 0.12), transparent 68%),
+    radial-gradient(ellipse 40% 45% at 62% 55%, rgba(24, 224, 122, 0.08), transparent 70%),
+    linear-gradient(90deg, #050708 0%, rgba(5, 7, 8, 0.92) 38%, rgba(5, 7, 8, 0.45) 70%, rgba(5, 7, 8, 0.78) 100%),
+    linear-gradient(180deg, rgba(5, 7, 8, 0.65) 0%, transparent 25%, transparent 72%, #050708 100%);
+}
+
+/* Subtle tactical reticle corners in Hero */
+.hero-reticle {
+  position: absolute;
+  inset: 92px var(--gutter) 54px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-reticle::before,
+.hero-reticle::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(3, 211, 221, 0.32);
+  border-style: solid;
+}
+
+.hero-reticle::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.hero-reticle::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: end;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(48px, 6.4vw, 96px);
+  font-weight: 400;
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+  color: var(--text-bright);
+  margin-top: 18px;
+}
+
+html[lang="zh-TW"] .hero-headline {
+  font-size: clamp(42px, 5.2vw, 80px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.hero-headline .accent-line {
+  display: block;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  margin-top: 24px;
+  max-width: 580px;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.6;
+  color: var(--text-body-soft);
+}
+
+.hero-cta-row {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Telemetry Readout Strip in Hero */
+.hero-telemetry {
+  margin-top: clamp(44px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(5, 7, 8, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.telemetry-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.telemetry-cell:last-child {
+  border-right: none;
+}
+
+.telemetry-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.telemetry-val {
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.04em;
+}
+
+.hero-scroll-btn {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  transition: color 0.25s ease;
+}
+
+.hero-scroll-btn:hover {
+  color: var(--accent);
+}
+
+.hero-scroll-chevron {
+  animation: chevronFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes chevronFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ==========================================================================
+   STATEMENT & OUR MISSION (NextVision Scroll-Reveal Pattern)
+   ========================================================================== */
+.mission-statement-wrap {
+  padding-top: clamp(64px, 7vw, 112px);
+  padding-bottom: clamp(44px, 5vw, 72px);
+}
+
+.mission-statement {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 3.3vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  max-width: 1180px;
+}
+
+html[lang="zh-TW"] .mission-statement {
+  font-size: clamp(24px, 2.8vw, 44px);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+
+.mission-statement .reveal-word {
+  display: inline-block;
+  opacity: 0.24;
+  transition: opacity 0.45s ease;
+}
+
+.mission-statement .reveal-word.lit {
+  opacity: 1;
+}
+
+.mission-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-bottom: clamp(48px, 6vw, 92px);
+}
+
+.mission-body {
+  margin-top: 22px;
+  color: var(--text-body);
+  font-size: clamp(15px, 1.08vw, 18px);
+  line-height: 1.65;
+}
+
+.mission-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.mission-metric {
+  background: var(--bg-card);
+  padding: 18px 16px;
+}
+
+.mission-metric-num {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.mission-metric-label {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mission-visual {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--bg-viewer);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-visual::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 211, 221, 0.14), transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.mission-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) brightness(0.9);
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.mission-visual:hover img {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   FLAGSHIP SHOWCASE: DIGITAL RETROFIT KIT (#retrofit)
+   ========================================================================== */
+.retrofit-section {
+  position: relative;
+  padding-block: clamp(56px, 6vw, 96px);
+}
+
+.retrofit-banner {
+  position: relative;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #070c0f 0%, #091215 48%, #06090b 100%);
+  overflow: hidden;
+}
+
+.retrofit-banner::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(3, 211, 221, 0.12), rgba(24, 224, 122, 0.06) 45%, transparent 72%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.retrofit-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(5, 7, 8, 0.5);
+}
+
+.retrofit-header-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  padding: clamp(28px, 3.6vw, 48px) clamp(20px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  align-items: end;
+}
+
+.retrofit-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.8vw, 60px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--text-bright);
+}
+
+html[lang="zh-TW"] .retrofit-headline {
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.retrofit-sub {
+  color: var(--text-body-soft);
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.6;
+}
+
+.retrofit-header-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+/* 3-Step Architecture Flow */
+.retrofit-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.flow-step {
+  position: relative;
+  padding: 22px clamp(18px, 2.5vw, 32px);
+  border-right: 1px solid var(--line);
+  background: rgba(7, 10, 12, 0.65);
+}
+
+.flow-step:last-child {
+  border-right: none;
+}
+
+.flow-step.is-core {
+  background: linear-gradient(90deg, rgba(3, 211, 221, 0.08), rgba(24, 224, 122, 0.06));
+}
+
+.flow-step-num {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.flow-step.is-core .flow-step-num {
+  color: var(--nv-green);
+}
+
+.flow-step-title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-bright);
+}
+
+.flow-step-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Interactive Optics Lab Panel */
+.retrofit-stage {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--bg-viewer);
+}
+
+.retrofit-panel {
+  display: none;
+}
+
+.retrofit-panel.active {
+  display: block;
+}
+
+.optics-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+.optics-viewport-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #030506;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.optics-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.optics-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+
+/* Before layer: simulated raw image intensifier grain & lower contrast */
+.optics-layer-before .optics-img {
+  filter: brightness(calc(0.72 * var(--nv-bright, 1))) contrast(0.84) saturate(0.82) blur(0.9px);
+}
+
+.optics-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image:
+    repeating-radial-gradient(circle at 20% 30%, rgba(24, 224, 122, 0.22) 0, rgba(0, 0, 0, 0.55) 2px, transparent 3px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.26) 0 1px, transparent 1px 3px);
+  background-size: 5px 5px, 100% 3px;
+  mix-blend-mode: overlay;
+}
+
+/* After layer: AI denoised & contrast enhanced */
+.optics-layer-after {
+  clip-path: inset(0 0 0 var(--split-pos, 50%));
+}
+
+.optics-layer-after .optics-img {
+  filter: brightness(calc(1.06 * var(--nv-bright, 1))) contrast(1.22) saturate(1.18);
+}
+
+/* Circular Eyepiece Vignette Overlay */
+.optics-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 48%, rgba(3, 5, 6, 0.55) 72%, rgba(3, 5, 6, 0.96) 94%);
+  z-index: 4;
+}
+
+/* Split Handle */
+.optics-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split-pos, 50%);
+  width: 2px;
+  background: var(--accent);
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: 0 0 16px rgba(3, 211, 221, 0.8);
+}
+
+.optics-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(3, 211, 221, 0.45);
+}
+
+/* HUD Tags inside Simulator */
+.optics-tag {
+  position: absolute;
+  top: 14px;
+  z-index: 7;
+  padding: 5px 10px;
+  background: rgba(5, 7, 8, 0.82);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.optics-tag.before {
+  left: 14px;
+  color: var(--text-body);
+}
+
+.optics-tag.after {
+  right: 14px;
+  border-color: var(--nv-green-dim);
+  color: var(--nv-green);
+}
+
+.optics-hud-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(5, 7, 8, 0.78);
+  border: 1px solid rgba(24, 224, 122, 0.28);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--nv-green);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.optics-hud-bar.hidden {
+  opacity: 0;
+}
+
+.optics-crosshair {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+}
+
+.optics-crosshair.hidden {
+  opacity: 0;
+}
+
+.optics-crosshair svg {
+  width: 140px;
+  height: 140px;
+  opacity: 0.45;
+}
+
+/* Optics Lab Controls Panel */
+.optics-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--bg-selector);
+}
+
+.optics-controls-head h3 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.optics-controls-head p {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+.control-group {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.control-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.control-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.control-value {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.zoom-btn-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.zoom-btn {
+  padding: 9px 0;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-body);
+  transition: all 0.2s ease;
+}
+
+.zoom-btn.active,
+.zoom-btn:hover {
+  border-color: var(--accent);
+  background: rgba(3, 211, 221, 0.14);
+  color: var(--text-bright);
+}
+
+.zoom-btn.active {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+/* Custom Tactical Range Slider */
+.tactical-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+.tactical-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  cursor: pointer;
+}
+
+.tactical-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  cursor: pointer;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.hud-toggle-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  transition: border-color 0.25s ease;
+}
+
+.hud-toggle-btn:hover {
+  border-color: var(--accent);
+}
+
+.hud-status-pill {
+  padding: 2px 8px;
+  background: var(--nv-green);
+  color: var(--ink-on-accent);
+  font-size: 9px;
+}
+
+.hud-status-pill.off {
+  background: var(--line);
+  color: var(--text-muted);
+}
+
+/* Official Concept Poster Tab */
+.poster-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.poster-frame {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  padding: 8px;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  max-height: 540px;
+}
+
+.poster-frame img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.poster-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Bottom Centered Mode Switcher (NextVision Model Tab Pattern) */
+.retrofit-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  background: rgba(5, 7, 8, 0.72);
+}
+
+.retrofit-tab {
+  position: relative;
+  padding: 8px 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.retrofit-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.retrofit-tab.active,
+.retrofit-tab:hover {
+  color: var(--text-bright);
+}
+
+.retrofit-tab.active::after {
+  transform: scaleX(1);
+}
+
+/* 4-Column "What You Gain" Strip */
+.gains-strip {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
+.gains-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(24, 224, 122, 0.05);
+}
+
+.gains-banner-text {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--nv-green);
+  text-transform: uppercase;
+}
+
+.gains-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.gain-card {
+  background: var(--bg-card);
+  padding: 26px 24px;
+  transition: background-color 0.3s ease;
+}
+
+.gain-card:hover {
+  background: var(--bg-viewer);
+}
+
+.gain-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.gain-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-bright);
+}
+
+.gain-desc {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.gains-footnotes {
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   2-UP MISSION-READY SOLUTIONS GRID (NextVision Signature Hover Cards)
+   ========================================================================== */
+.grid-2up {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  background: var(--bg-card);
+  overflow: hidden;
+  padding: clamp(22px, 2.8vw, 38px);
+}
+
+.feature-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.6) brightness(0.64) contrast(1.08);
+  transition: transform 0.75s var(--ease-out-expo), filter 0.6s ease;
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 7, 8, 0.18) 0%, rgba(5, 7, 8, 0.45) 48%, rgba(5, 7, 8, 0.94) 100%);
+  transition: background 0.5s ease;
+  z-index: 1;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 88%, rgba(3, 211, 221, 0.14), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.feature-card-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.feature-card-index {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.feature-card-title {
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--text-bright);
+}
+
+html[lang="zh-TW"] .feature-card-title {
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.feature-card-sub {
+  margin-top: 10px;
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-body-soft);
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease-out-expo), opacity 0.45s ease, transform 0.45s var(--ease-out-expo);
+}
+
+.card-arrow-box {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-bright);
+  font-size: 16px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.feature-card:hover .feature-card-bg {
+  transform: scale(1.035);
+  filter: saturate(0.85) brightness(0.76) contrast(1.08);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card:hover .feature-card-sub {
+  max-height: 110px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-card:hover .card-arrow-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.section-strip-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-top: 16px;
+}
+
+.strip-caption {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   INTERACTIVE PRODUCT RANGE (NextVision #nv-camera-range 2-Column Showcase)
+   ========================================================================== */
+.range-frame {
+  border: 1px solid var(--line);
+  background: var(--bg-viewer);
+}
+
+.range-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  min-height: 600px;
+}
+
+.range-viewer {
+  position: relative;
+  padding: clamp(26px, 3.6vw, 48px);
+  background: var(--bg-viewer);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.range-watermark {
+  position: absolute;
+  right: 24px;
+  bottom: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(82px, 12vw, 190px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+  color: var(--watermark);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.range-viewer-glow {
+  position: absolute;
+  right: 10%;
+  top: 22%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 211, 221, 0.12), transparent 68%);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+.range-viewer-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.range-counter {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+.range-counter strong {
+  color: var(--accent);
+}
+
+.range-viewer-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+  margin-block: 28px;
+}
+
+.range-product-title {
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.3vw, 54px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+}
+
+.range-product-sub {
+  margin-top: 16px;
+  color: var(--text-body);
+  font-size: clamp(14px, 1.02vw, 16.5px);
+  line-height: 1.62;
+}
+
+.range-viewer-pills {
+  margin-top: 18px;
+}
+
+.range-viewer-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.range-visual-stage {
+  position: relative;
+  border: 1px solid var(--line-soft);
+  background: rgba(5, 7, 8, 0.72);
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.range-visual-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.55s var(--ease-out-expo);
+}
+
+.range-visual-stage.switching img {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Right Selector List (#070a0c) */
+.range-selector {
+  background: var(--bg-selector);
+  display: flex;
+  flex-direction: column;
+}
+
+.range-row {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px 15px 22px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  transition: background 0.28s ease;
+}
+
+.range-row:last-child {
+  border-bottom: none;
+}
+
+.range-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.range-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.range-row.active {
+  background: linear-gradient(90deg, rgba(3, 211, 221, 0.14) 0%, rgba(3, 211, 221, 0.02) 85%, transparent 100%);
+}
+
+.range-row.active::before {
+  transform: scaleY(1);
+}
+
+.range-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.range-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-row-idx {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+}
+
+.range-row.active .range-row-idx {
+  color: var(--accent);
+}
+
+.range-row-tag {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.range-row-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-body-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.range-row.active .range-row-name {
+  color: var(--text-bright);
+}
+
+.range-row-plus {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--text-muted);
+  transition: all 0.25s ease;
+}
+
+.range-row-plus:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+/* Range Progress Footer Strip */
+.range-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
+.range-progress-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 200px;
+}
+
+.range-progress-track {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.range-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14.28%;
+  background: var(--accent);
+  transition: width 0.35s var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   4×2 CAPABILITIES & APPLICATIONS GRID (NextVision #nv-trip-grid)
+   ========================================================================== */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cap-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  min-height: 228px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.cap-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 90% 90%, rgba(3, 211, 221, 0.11), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.cap-card:hover {
+  border-color: var(--accent-dim);
+  background: var(--bg-viewer);
+}
+
+.cap-card:hover::before {
+  opacity: 1;
+}
+
+.cap-card-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cap-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.cap-tag {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.cap-card-body {
+  position: relative;
+  z-index: 2;
+  margin-top: 22px;
+}
+
+.cap-title {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.45vw, 23px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text-bright);
+}
+
+.cap-desc {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.cap-card-foot {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cap-card .card-arrow-box {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.cap-card:hover .card-arrow-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+/* ==========================================================================
+   COMPANY PROFILE & CORPORATE CREDENTIALS
+   ========================================================================== */
+.facts-panel {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
+.facts-panel-head {
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-selector);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.facts-panel-head h3 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-bright);
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.fact-cell {
+  background: var(--bg-card);
+  padding: 20px 26px;
+}
+
+.fact-cell.full {
+  grid-column: 1 / -1;
+}
+
+.fact-label {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.fact-value {
+  margin-top: 6px;
+  font-size: 15.5px;
+  color: var(--text-bright);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   B2B CONTACT & INQUIRY SECTION
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.contact-info-pane {
+  background: var(--bg-selector);
+  padding: clamp(28px, 3.6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.contact-detail-block {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.contact-email-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 600;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.contact-email-link:hover {
+  text-decoration: underline;
+}
+
+.contact-form-pane {
+  background: var(--bg-viewer);
+  padding: clamp(28px, 3.6vw, 48px);
+}
+
+.inquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line);
+  color: var(--text-bright);
+  font-size: 14.5px;
+  transition: border-color 0.25s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--text-dim);
+  max-width: 360px;
+}
+
+.form-status-box {
+  display: none;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--nv-green-dim);
+  background: rgba(24, 224, 122, 0.07);
+}
+
+.form-status-box.visible {
+  display: block;
+}
+
+.form-status-box h4 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--nv-green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.form-status-box p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-body-soft);
+}
+
+/* ==========================================================================
+   FOOTER (NextVision 5-Column Structure)
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #040607;
+  padding-top: clamp(56px, 6vw, 88px);
+  padding-bottom: 36px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 48px);
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a,
+.footer-links button {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  color: var(--text-bright);
+}
+
+.footer-brand-tagline {
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  max-width: 280px;
+  line-height: 1.55;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   MODALS (Spec Sheet, Full Comparison, Poster Lightbox)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(3, 5, 6, 0.88);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-viewer);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
+}
+
+.modal-dialog.wide {
+  max-width: 1120px;
+}
+
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-selector);
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-bright);
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.modal-body {
+  padding: 26px;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  text-align: left;
+  font-size: 13.5px;
+  vertical-align: top;
+}
+
+.spec-table th {
+  background: var(--bg-selector);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.spec-table td {
+  color: var(--text-body-soft);
+}
+
+.spec-table tbody tr:hover {
+  background: rgba(3, 211, 221, 0.04);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .range-grid {
+    grid-template-columns: 1fr;
+  }
+  .range-viewer {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .range-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .range-row {
+    border-right: 1px solid var(--line);
+  }
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gains-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .hero-inner,
+  .section-header-split,
+  .mission-split,
+  .retrofit-header-grid,
+  .optics-lab-grid,
+  .poster-showcase-grid,
+  .range-viewer-body,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .retrofit-flow,
+  .grid-2up,
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .flow-step {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .flow-step:last-child {
+    border-bottom: none;
+  }
+  .feature-card-sub {
+    max-height: 140px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-telemetry,
+  .mission-metrics,
+  .gains-grid,
+  .cap-grid,
+  .range-selector,
+  .inquiry-form,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .telemetry-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .telemetry-cell:last-child {
+    border-bottom: none;
+  }
+  .range-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .retrofit-tabs {
+    gap: 18px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .mission-statement .reveal-word {
+    opacity: 1;
+  }
+}
