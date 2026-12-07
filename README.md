@@ -1,6 +1,6 @@
 # I Will Tech AI — Official Website Package
 
-This package contains the self-contained bilingual website (`index.html`, English default + Traditional Chinese toggle) for **I will tech ai CO., LTD. (艾威興業有限公司)**.
+This package contains the self-contained bilingual website (`index.html`, English default + Traditional Chinese toggle) for **I will tech ai CO., LTD. (艾威科技智能股份有限公司)**.
 
 ## Option 1: GitHub Pages (Free, URL includes `iwilltechai`)
 1. Create a new public repository on GitHub named `iwilltechai`.
