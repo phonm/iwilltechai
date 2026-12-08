@@ -617,6 +617,7 @@
 
           <div class="contact-form-pane">
             <form class="inquiry-form" id="inquiryForm">
+              <input type="text" id="inqHoney" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
               <div class="form-field">
                 <label for="inqName" data-i18n="contact.formName">Full Name *</label>
                 <input type="text" id="inqName" name="name" required data-i18n-placeholder="contact.formNamePh" placeholder="Your name" />
@@ -643,17 +644,18 @@
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn-solid" data-i18n="contact.formSubmit">COMPOSE B2B INQUIRY</button>
+                <button type="submit" class="btn-solid" id="inquirySubmitBtn" data-i18n="contact.formSubmit">SEND B2B INQUIRY</button>
                 <span class="form-note" data-i18n="contact.formNote">
-                  Opens your default email client pre-addressed to shannonpan@iwilltechai.com and generates a copy-ready inquiry summary.
+                  Automatically forwarded to shannonpan@iwilltechai.com upon submission, with a copy-ready summary.
                 </span>
               </div>
             </form>
 
             <div class="form-status-box" id="formStatusBox" aria-live="polite">
-              <h4 data-i18n="contact.successTitle">Inquiry Draft Ready</h4>
-              <p data-i18n="contact.successBody">Your mail client has been triggered for shannonpan@iwilltechai.com. You can also copy the formatted brief below directly.</p>
-              <div style="margin-top: 12px;">
+              <h4 id="formStatusTitle" data-i18n="contact.successTitle">Inquiry Sent Successfully</h4>
+              <p id="formStatusBody" data-i18n="contact.successBody">Your inquiry has been automatically forwarded to shannonpan@iwilltechai.com. You can also copy the formatted brief below for your records.</p>
+              <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="mailto:shannonpan@iwilltechai.com" class="btn-outline" id="openMailFallbackBtn" style="display: none;" data-i18n="contact.openMailBtn">OPEN EMAIL CLIENT</a>
                 <button type="button" class="btn-outline" id="copyBriefBtn" data-i18n="contact.copyBriefBtn">COPY FORMATTED INQUIRY</button>
               </div>
             </div>

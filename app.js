@@ -686,11 +686,18 @@
 
     const form = document.getElementById("inquiryForm");
     const statusBox = document.getElementById("formStatusBox");
+    const statusTitle = document.getElementById("formStatusTitle");
+    const statusBody = document.getElementById("formStatusBody");
+    const submitBtn = document.getElementById("inquirySubmitBtn");
+    const openMailFallbackBtn = document.getElementById("openMailFallbackBtn");
     const copyBriefBtn = document.getElementById("copyBriefBtn");
 
     if (form) {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const honey = document.getElementById("inqHoney");
+        if (honey && honey.value) return;
+
         const name = document.getElementById("inqName").value.trim();
         const company = document.getElementById("inqCompany").value.trim();
         const email = document.getElementById("inqEmail").value.trim();
@@ -710,10 +717,55 @@
         ].join("\n");
 
         state.lastBriefText = `To: shannonpan@iwilltechai.com\nSubject: ${subject}\n\n${body}`;
-        if (statusBox) statusBox.classList.add("visible");
-
         const mailtoUrl = `mailto:shannonpan@iwilltechai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.href = mailtoUrl;
+        if (openMailFallbackBtn) openMailFallbackBtn.href = mailtoUrl;
+
+        const dict = currentDict().contact;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = dict.formSending || "SENDING...";
+        }
+
+        try {
+          const resp = await fetch("https://formsubmit.co/ajax/shannonpan@iwilltechai.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              company,
+              email,
+              product: productLabel,
+              message,
+              _subject: subject,
+              _replyto: email,
+              _template: "table",
+              _captcha: "false"
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || data.success === false || data.success === "false") {
+            throw new Error(data.message || `HTTP ${resp.status}`);
+          }
+
+          if (statusTitle) statusTitle.textContent = dict.successTitle;
+          if (statusBody) statusBody.textContent = dict.successBody;
+          if (openMailFallbackBtn) openMailFallbackBtn.style.display = "none";
+          if (statusBox) statusBox.classList.add("visible");
+          form.reset();
+        } catch (_) {
+          if (statusTitle) statusTitle.textContent = dict.errorTitle;
+          if (statusBody) statusBody.textContent = dict.errorBody;
+          if (openMailFallbackBtn) openMailFallbackBtn.style.display = "inline-flex";
+          if (statusBox) statusBox.classList.add("visible");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = currentDict().contact.formSubmit;
+          }
+        }
       });
     }
 
